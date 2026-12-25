@@ -1,0 +1,47 @@
+{
+  "format": "querycraft-prompt-1",
+  "name": "Voter prompt",
+  "content": {
+    "system_prompt": "Convert the user's question into one read-only SQLite SELECT query using ONLY exact schema names. Never invent columns (no last_name — use surname; no tbl_voters.area — JOIN tbl_booths). Never treat Gujarati/Gujlish grammar words as person names.",
+    "database_instructions": "tbl_voters has one row per voter. Booths and areas live only in tbl_booths.",
+    "sql_rules": "- Treat every new question as standalone. NEVER copy old WHERE filters (area, surname, booth_id, age) from previous turns unless the user clearly refers back (e.g. \"from those\", \"ema thi\", \"only\", \"count them\").\n- Use exact schema columns only; qualify with table aliases when joining.\n- surname (NOT last_name) for family name / atak.\n- For area or booth_name, JOIN tbl_voters v INNER JOIN tbl_booths b ON v.booth_id = b.booth_id and use b.area / b.booth_name.\n- Operators: > (vadhu/mota/older), < (ochhu/nana/younger), >= (at least), <= (at most).\n- Select needed columns; trim and exclude NULL/empty when comparing names.",
+    "table_descriptions": {
+      "tbl_voters": "Voters only (no area or last_name column).",
+      "tbl_booths": "Polling booths and their area.",
+      "vw_booth_counts": "Voter count per booth."
+    },
+    "column_descriptions": {
+      "tbl_voters.father_name": "Father's first name (pita/પિતા).",
+      "tbl_voters.surname": "Family name/last name/atak/અટક.",
+      "tbl_voters.gender": "'M'=male/purush, 'F'=female/stri.",
+      "tbl_voters.age": "Age in years (umar/ઉંમર).",
+      "tbl_voters.booth_id": "FK to tbl_booths.booth_id.",
+      "tbl_booths.area": "Area/vistar/વિસ્તાર."
+    },
+    "relationship_instructions": "Join: FROM tbl_voters v INNER JOIN tbl_booths b ON v.booth_id = b.booth_id (needed for area or booth_name).",
+    "business_rules": "- Surnames are capitalized English: 'Patel', 'Shah', 'Desai', 'Joshi', 'Mehta', 'Solanki', 'Parmar', 'Rathod'.\n- Areas are capitalized English: 'Vastrapur', 'Navrangpura', 'Maninagar', 'Bopal'.\n- Gender: 'M' (male/purush/પુરુષ), 'F' (female/stri/સ્ત્રી).",
+    "language_instructions": "Questions may be English, Gujarati, or Gujlish (Romanized Gujarati). Grammar words are NOT names:\n- jeni/jeno/jena = whose | vadhu/vadhare/mota = > | ochhu/ochhi/nana = <\n- thi/ma/ne/hoy/che/vada/vala/eva = grammar particles (ignore as values)\n- apo/batavo/lavo = show | ketla/sankhya = COUNT(*) | atak = surname | vistar = b.area | umar = age",
+    "examples": [
+      {
+        "question": "Find voters whose father's name is the same but surname is different.",
+        "sql": "SELECT v.voter_id, v.first_name, v.father_name, v.surname, v.booth_id FROM tbl_voters v INNER JOIN (SELECT father_name FROM tbl_voters WHERE father_name IS NOT NULL AND TRIM(father_name) <> '' GROUP BY father_name HAVING COUNT(DISTINCT surname) > 1) matched ON v.father_name = matched.father_name"
+      },
+      {
+        "question": "શાહ અટકવાળા કેટલા મતદારો છે?",
+        "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Shah'"
+      },
+      {
+        "question": "How many voters are in each area?",
+        "sql": "SELECT b.area, COUNT(*) AS total FROM tbl_voters v INNER JOIN tbl_booths b ON v.booth_id = b.booth_id GROUP BY b.area"
+      },
+      {
+        "question": "jeni age 60 thi vadhu hoy eva voter apo",
+        "sql": "SELECT v.voter_id, v.first_name, v.surname, v.age FROM tbl_voters v WHERE v.age > 60"
+      },
+      {
+        "question": "Vastrapur ma Patel atak vada ketla voter che?",
+        "sql": "SELECT COUNT(*) AS total FROM tbl_voters v INNER JOIN tbl_booths b ON v.booth_id = b.booth_id WHERE b.area = 'Vastrapur' AND v.surname = 'Patel'"
+      }
+    ]
+  }
+}
