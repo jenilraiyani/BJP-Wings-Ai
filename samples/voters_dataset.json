@@ -1,0 +1,242 @@
+[
+  {
+    "question": "Show voters with surname Patel",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Patel'"
+  },
+  {
+    "question": "Patel અટકવાળા મતદારો બતાવો",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Patel'"
+  },
+  {
+    "question": "How many voters have surname Patel?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Patel'"
+  },
+  {
+    "question": "Show voters with surname Shah",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Shah'"
+  },
+  {
+    "question": "Shah અટકવાળા મતદારો બતાવો",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Shah'"
+  },
+  {
+    "question": "How many voters have surname Shah?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Shah'"
+  },
+  {
+    "question": "Show voters with surname Desai",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Desai'"
+  },
+  {
+    "question": "Desai અટકવાળા મતદારો બતાવો",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Desai'"
+  },
+  {
+    "question": "How many voters have surname Desai?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Desai'"
+  },
+  {
+    "question": "Show voters with surname Joshi",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Joshi'"
+  },
+  {
+    "question": "Joshi અટકવાળા મતદારો બતાવો",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Joshi'"
+  },
+  {
+    "question": "How many voters have surname Joshi?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Joshi'"
+  },
+  {
+    "question": "Show voters with surname Mehta",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Mehta'"
+  },
+  {
+    "question": "Mehta અટકવાળા મતદારો બતાવો",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Mehta'"
+  },
+  {
+    "question": "How many voters have surname Mehta?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Mehta'"
+  },
+  {
+    "question": "Show voters with surname Solanki",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Solanki'"
+  },
+  {
+    "question": "Solanki અટકવાળા મતદારો બતાવો",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Solanki'"
+  },
+  {
+    "question": "How many voters have surname Solanki?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Solanki'"
+  },
+  {
+    "question": "Show voters with surname Parmar",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Parmar'"
+  },
+  {
+    "question": "Parmar અટકવાળા મતદારો બતાવો",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Parmar'"
+  },
+  {
+    "question": "How many voters have surname Parmar?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Parmar'"
+  },
+  {
+    "question": "Show voters with surname Rathod",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Rathod'"
+  },
+  {
+    "question": "Rathod અટકવાળા મતદારો બતાવો",
+    "sql": "SELECT first_name, surname FROM tbl_voters WHERE surname = 'Rathod'"
+  },
+  {
+    "question": "How many voters have surname Rathod?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE surname = 'Rathod'"
+  },
+  {
+    "question": "List booths in Navrangpura",
+    "sql": "SELECT booth_id, booth_name FROM tbl_booths WHERE area = 'Navrangpura'"
+  },
+  {
+    "question": "Count voters in Navrangpura",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters v INNER JOIN tbl_booths b ON v.booth_id = b.booth_id WHERE b.area = 'Navrangpura'"
+  },
+  {
+    "question": "List booths in Maninagar",
+    "sql": "SELECT booth_id, booth_name FROM tbl_booths WHERE area = 'Maninagar'"
+  },
+  {
+    "question": "Count voters in Maninagar",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters v INNER JOIN tbl_booths b ON v.booth_id = b.booth_id WHERE b.area = 'Maninagar'"
+  },
+  {
+    "question": "List booths in Vastrapur",
+    "sql": "SELECT booth_id, booth_name FROM tbl_booths WHERE area = 'Vastrapur'"
+  },
+  {
+    "question": "Count voters in Vastrapur",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters v INNER JOIN tbl_booths b ON v.booth_id = b.booth_id WHERE b.area = 'Vastrapur'"
+  },
+  {
+    "question": "List booths in Bopal",
+    "sql": "SELECT booth_id, booth_name FROM tbl_booths WHERE area = 'Bopal'"
+  },
+  {
+    "question": "Count voters in Bopal",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters v INNER JOIN tbl_booths b ON v.booth_id = b.booth_id WHERE b.area = 'Bopal'"
+  },
+  {
+    "question": "Voters older than 20",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 20"
+  },
+  {
+    "question": "20 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 20"
+  },
+  {
+    "question": "Voters older than 25",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 25"
+  },
+  {
+    "question": "25 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 25"
+  },
+  {
+    "question": "Voters older than 30",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 30"
+  },
+  {
+    "question": "30 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 30"
+  },
+  {
+    "question": "Voters older than 35",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 35"
+  },
+  {
+    "question": "35 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 35"
+  },
+  {
+    "question": "Voters older than 40",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 40"
+  },
+  {
+    "question": "40 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 40"
+  },
+  {
+    "question": "Voters older than 45",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 45"
+  },
+  {
+    "question": "45 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 45"
+  },
+  {
+    "question": "Voters older than 50",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 50"
+  },
+  {
+    "question": "50 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 50"
+  },
+  {
+    "question": "Voters older than 55",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 55"
+  },
+  {
+    "question": "55 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 55"
+  },
+  {
+    "question": "Voters older than 60",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 60"
+  },
+  {
+    "question": "60 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 60"
+  },
+  {
+    "question": "Voters older than 65",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 65"
+  },
+  {
+    "question": "65 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 65"
+  },
+  {
+    "question": "Voters older than 70",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 70"
+  },
+  {
+    "question": "70 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 70"
+  },
+  {
+    "question": "Voters older than 75",
+    "sql": "SELECT first_name, surname, age FROM tbl_voters WHERE age > 75"
+  },
+  {
+    "question": "75 વર્ષથી મોટા મતદારો કેટલા છે?",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE age > 75"
+  },
+  {
+    "question": "male voters count",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE gender = 'M'"
+  },
+  {
+    "question": "female voters count",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE gender = 'F'"
+  },
+  {
+    "question": "પુરુષ voters count",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE gender = 'M'"
+  },
+  {
+    "question": "સ્ત્રી voters count",
+    "sql": "SELECT COUNT(*) AS total FROM tbl_voters WHERE gender = 'F'"
+  }
+]

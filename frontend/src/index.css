@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', 'Nirmala UI', 'Noto Sans Gujarati', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'Nirmala UI', Consolas, monospace;
+  --color-ink: #0a0e19;
+  --color-panel: #101626;
+  --color-raised: #171f33;
+  --color-line: #232d45;
+  --color-text: #e7ebf5;
+  --color-dim: #9aa6c0;
+  --color-violet: #9484ff;
+  --color-blue: #5b9bff;
+  --color-good: #4cc9a0;
+  --color-warn: #f0b35a;
+  --color-bad: #f47b85;
+  --animate-rise: rise 0.25s ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-ink text-text font-sans text-sm antialiased;
+    min-height: 100dvh;
+  }
+  button, [role='button'], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-violet); outline-offset: 2px; }
+  * { scrollbar-width: thin; scrollbar-color: #2c3854 transparent; }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-line bg-ink px-3 py-2 text-text placeholder:text-dim/60 transition-colors hover:border-[#33405f] focus:border-violet focus:outline-none disabled:opacity-50;
+  }
+  .card { @apply rounded-xl border border-line bg-panel; }
+  .table-base { @apply w-full text-left; }
+  .table-base th { @apply border-b border-line px-4 py-2.5 text-xs font-medium whitespace-nowrap text-dim; }
+  .table-base td { @apply border-b border-line/60 px-4 py-2.5 align-top; }
+  .table-base tr:last-child td { @apply border-b-0; }
+  .sql-keyword { color: #a99cff; }
+  .sql-string { color: #7fd6b4; }
+  .sql-number { color: #f0b98a; }
+  .sql-function { color: #7db4ff; }
+  .sql-comment { color: #6d7a96; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

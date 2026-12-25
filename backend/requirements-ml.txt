@@ -1,0 +1,6 @@
+# Local Hugging Face models and the Training Center.
+# CPU build. For an NVIDIA GPU, install torch first using the command from https://pytorch.org.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.16
+transformers>=5.27,<6
+sentencepiece>=0.2.1
