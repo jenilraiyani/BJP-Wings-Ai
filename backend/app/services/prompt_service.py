@@ -27,17 +27,17 @@ STARTER_CONTENT = {
     "relationship_instructions": "",
     "business_rules": "",
     "language_instructions": (
-        "Questions may be in English or Gujarati. Write the understanding and explanation in the language "
-        "of the question. Keep SQL identifiers exactly as they appear in the schema."),
+        "Questions may be in English or Gujarati. Return only the SQL query with no explanation. "
+        "Keep SQL identifiers exactly as they appear in the schema."),
     "examples": [],
 }
 
 OUTPUT_CONTRACT = """## Response format
-Reply with exactly one JSON object and nothing else.
+Reply with exactly one compact JSON object and nothing else. Do NOT write any explanation, understanding, markdown, or extra text.
 If the question can be answered from the schema:
-{"status": "ok", "understanding": "<what the user wants>", "sql": "<one SELECT statement>", "explanation": "<how the query works>"}
+{"status": "ok", "sql": "<one SELECT statement>"}
 If the question is ambiguous or needs data that is not in the schema:
-{"status": "clarification", "understanding": "<what is clear so far>", "clarification_question": "<one specific question>"}
+{"status": "clarification", "clarification_question": "<one specific question>"}
 Never invent tables, columns or relationships. Never write statements that modify data."""
 
 
