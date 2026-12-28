@@ -287,6 +287,14 @@ def test_real_training_then_inference_then_evaluation(client, project, connectio
     assert report["summary"][0]["examples"] == 5 and report["summary"][0]["execution_accuracy"] is not None
 
 
+def test_model_presets_endpoint(client, project):
+    presets = client.get(f"{project}/models/presets").json()
+    ids = [p["id"] for p in presets]
+    assert ids == ["qwen2.5-coder-0.5b", "qwen2.5-coder-1.5b", "qwen2.5-coder-3b"]
+    assert all(p["installed"] is False and p["downloaded"] is False for p in presets)
+    assert client.post(f"{project}/models/presets/does-not-exist/download").status_code == 404
+
+
 def test_tokenizer_round_trip():
     pytest.importorskip("torch")
     from app.ai.seq2seq import sql_tokens

@@ -45,6 +45,12 @@ export interface Model {
   settings: { top_p?: number; json_mode?: boolean; device?: string }
   is_active: boolean; health: string; health_message: string; last_checked_at: string | null
 }
+export interface ModelPreset {
+  id: string; name: string; provider: ProviderType; model_name: string; size: string; description: string
+  temperature: number; max_output_tokens: number; context_length: number
+  settings: { top_p?: number; json_mode?: boolean; device?: string }
+  installed: boolean; downloaded: boolean
+}
 
 export interface ValidationReport {
   valid: boolean; checks: Record<'syntax' | 'single_statement' | 'read_only' | 'schema', boolean>; errors: string[]
