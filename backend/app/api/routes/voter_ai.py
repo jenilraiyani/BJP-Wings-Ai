@@ -1,4 +1,4 @@
-"""Standalone text-to-SQL endpoint using a static dbo.tbl_voting_record schema and prompt v12."""
+"""Standalone text-to-SQL endpoint using a static dbo.tbl_voting_record schema and prompt v13."""
 
 import json
 from functools import lru_cache
@@ -17,7 +17,7 @@ from app.services import nl2sql_service
 
 router = APIRouter(tags=["Voter AI"])
 
-PROMPT_FILE = BACKEND_DIR.parent / "saved_prompts" / "final_origanal_bjp_wings_database_v12.json"
+PROMPT_FILE = BACKEND_DIR.parent / "saved_prompts" / "final_origanal_bjp_wings_database_v13.json"
 
 
 def _col(name: str, col_type: str, nullable: bool = True, primary_key: bool = False) -> dict:
@@ -80,7 +80,7 @@ VOTING_RECORD_SCHEMA: dict = {
 
 @lru_cache
 def _load_prompt() -> dict:
-    """Load prompt v12 from saved_prompts directly (already scoped to dbo.tbl_voting_record)."""
+    """Load prompt v13 from saved_prompts directly (already scoped to dbo.tbl_voting_record)."""
     raw = json.loads(PROMPT_FILE.read_text(encoding="utf-8"))
     return dict(raw["content"])
 
