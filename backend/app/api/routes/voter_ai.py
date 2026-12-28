@@ -1,4 +1,4 @@
-"""Standalone text-to-SQL endpoint using a static dbo.tbl_voting_record schema and prompt v11."""
+"""Standalone text-to-SQL endpoint using a static dbo.tbl_voting_record schema and prompt v12."""
 
 import json
 from functools import lru_cache
@@ -17,7 +17,7 @@ from app.services import nl2sql_service
 
 router = APIRouter(tags=["Voter AI"])
 
-PROMPT_FILE = BACKEND_DIR.parent / "saved_prompts" / "final_origanal_bjp_wings_database_v11.json"
+PROMPT_FILE = BACKEND_DIR.parent / "saved_prompts" / "final_origanal_bjp_wings_database_v12.json"
 
 
 def _col(name: str, col_type: str, nullable: bool = True, primary_key: bool = False) -> dict:
@@ -79,36 +79,10 @@ VOTING_RECORD_SCHEMA: dict = {
 
 
 @lru_cache
-def _load_prompt_v11() -> dict:
-    """Load prompt v11 from saved_prompts and scope it strictly to dbo.tbl_voting_record."""
+def _load_prompt() -> dict:
+    """Load prompt v12 from saved_prompts directly (already scoped to dbo.tbl_voting_record)."""
     raw = json.loads(PROMPT_FILE.read_text(encoding="utf-8"))
-    content = dict(raw["content"])
-    table_key = "dbo.tbl_voting_record"
-    content["database_instructions"] = (
-        "Database: election_demo (Microsoft SQL Server / T-SQL).\n"
-        "- Only dbo.tbl_voting_record is available (all voter names, surname, age, sex, contact, house, locality, "
-        "part_no, polling_location, family_id, idcard_no, app_id).\n"
-        "- Never use any other table such as dbo.tbl_voter_survey, dbo.tbl_voters, or dbo.tbl_booths."
-    )
-    content["sql_rules"] = "\n".join(
-        line for line in content["sql_rules"].splitlines()
-        if "tbl_voter_survey" not in line and "is_latest" not in line and "joining voter and survey" not in line
-    )
-    content["table_descriptions"] = {
-        k: v for k, v in content.get("table_descriptions", {}).items() if k == table_key
-    }
-    content["column_descriptions"] = {
-        k: v for k, v in content.get("column_descriptions", {}).items() if k.startswith(f"{table_key}.")
-    }
-    content["relationship_instructions"] = ""
-    content["business_rules"] = (
-        "- Use ONLY dbo.tbl_voting_record. Ask for clarification if the question needs fields not in this table.\n"
-        "- Treat every question as standalone."
-    )
-    content["examples"] = [
-        ex for ex in content.get("examples", []) if "tbl_voter_survey" not in ex.get("sql", "")
-    ]
-    return content
+    return dict(raw["content"])
 
 
 class VoterAiIn(Body):
@@ -131,7 +105,7 @@ def voter_ai(body: VoterAiIn, db: Db):
     result = nl2sql_service.generate_sql(
         conn=None,
         model=model,
-        content=_load_prompt_v11(),
+        content=_load_prompt(),
         question=body.text,
         schema=VOTING_RECORD_SCHEMA,
     )
