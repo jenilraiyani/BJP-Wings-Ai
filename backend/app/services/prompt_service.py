@@ -146,18 +146,20 @@ def trim_prior(prior: list[dict], budget_chars: int) -> list[dict]:
     return [msg for pair in reversed(kept) for msg in pair]
 
 
-def build_messages(conn: Connection, content: dict, question: str, context_length: int, max_output: int,
-                   prior: list[dict] | None = None, exclude_question: bool = False) -> tuple[list[dict], dict]:
+def build_messages(conn: Connection | None, content: dict, question: str, context_length: int, max_output: int,
+                   prior: list[dict] | None = None, exclude_question: bool = False,
+                   schema: dict | None = None) -> tuple[list[dict], dict]:
     """Return chat messages plus facts about what was included."""
-    schema = annotated_schema(conn)
-    tables = [t for t in schema["tables"] if t["selected"]]
+    schema = schema or annotated_schema(conn)
+    db_type = schema["db_type"]
+    tables = [t for t in schema["tables"] if t.get("selected", True)]
     examples = content.get("examples", [])
     if exclude_question:  # keeps evaluation honest when a test question is also a few-shot example
         examples = [e for e in examples if e["question"].strip().lower() != question.strip().lower()]
     examples = pick_examples(examples, question)
 
     sections = [content.get("system_prompt", "").strip(),
-                f"## Database\nDialect: {DIALECT_NAMES[conn.db_type]}. Write SQL only in this dialect."]
+                f"## Database\nDialect: {DIALECT_NAMES[db_type]}. Write SQL only in this dialect."]
     for title, field in (("Database instructions", "database_instructions"), ("SQL rules", "sql_rules"),
                          ("Relationships", "relationship_instructions"), ("Business rules", "business_rules"),
                          ("Language", "language_instructions")):

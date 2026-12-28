@@ -295,6 +295,24 @@ def test_model_presets_endpoint(client, project):
     assert client.post(f"{project}/models/presets/does-not-exist/download").status_code == 404
 
 
+def test_voter_ai_static_schema_without_connection(client, model, llm):
+    llm.replies = [{"status": "ok", "sql": "SELECT id, eng_f_name, eng_surname FROM dbo.tbl_voting_record"}]
+    resp = client.post("/api/voter_ai", json={"text": "give all voter name"})
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["valid"] is True and data["status"] == "valid"
+    assert "dbo.tbl_voting_record" in data["sql"]
+    sent_system = llm.requests[-1]["body"]["messages"][0]["content"]
+    assert "TABLE dbo.tbl_voting_record" in sent_system
+    assert "TABLE dbo.tbl_voter_survey" not in sent_system
+
+    # Rejects SQL referencing tbl_voter_survey since only tbl_voting_record is configured.
+    bad_sql = "SELECT * FROM dbo.tbl_voter_survey"
+    llm.replies = [{"status": "ok", "sql": bad_sql}, {"status": "ok", "sql": bad_sql}]
+    bad = client.post("/api/voter_ai", json={"text": "latest survey"}).json()
+    assert bad["valid"] is False and bad["status"] == "invalid"
+
+
 def test_tokenizer_round_trip():
     pytest.importorskip("torch")
     from app.ai.seq2seq import sql_tokens

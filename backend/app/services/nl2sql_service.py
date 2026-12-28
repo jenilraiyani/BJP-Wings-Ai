@@ -11,11 +11,11 @@ from app.services.schema_service import annotated_schema
 from app.services.validation_service import validate_sql
 
 
-def generate_sql(conn: Connection, model: ModelConfig, content: dict, question: str,
+def generate_sql(conn: Connection | None, model: ModelConfig, content: dict, question: str,
                  previous: QueryHistory | None = None, exclude_question: bool = False,
-                 history: list[QueryHistory] | None = None) -> dict:
-    schema = annotated_schema(conn)
-    if not any(t["selected"] for t in schema["tables"]):
+                 history: list[QueryHistory] | None = None, schema: dict | None = None) -> dict:
+    schema = schema or annotated_schema(conn)
+    if not any(t.get("selected", True) for t in schema["tables"]):
         raise AppError("Every table is excluded. Select at least one table in Schema Explorer.", 409)
     provider = get_provider(model)
 
@@ -30,7 +30,7 @@ def generate_sql(conn: Connection, model: ModelConfig, content: dict, question: 
                 prior.append({"role": "user", "content": turn.question})
                 prior.append({"role": "assistant", "content": reply})
         messages, context = build_messages(conn, content, question, model.context_length,
-                                           model.max_output_tokens, prior, exclude_question)
+                                           model.max_output_tokens, prior, exclude_question, schema=schema)
 
     result = {"status": "error", "understanding": "", "sql": "", "explanation": "", "clarification": "",
               "error": "", "validation": None, "attempts": 1, "context": context}

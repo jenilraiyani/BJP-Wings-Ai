@@ -11,7 +11,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.ai.providers.local import use_local_hf_cache
 from app.api.routes import (databases, datasets, evaluation, history, models, projects, prompts, query, schemas,
-                            training, validation)
+                            training, validation, voter_ai)
 from app.core.config import BACKEND_DIR, get_settings
 from app.core.errors import AppError
 from app.core.security import check_encryption_key
@@ -68,7 +68,7 @@ async def unexpected_error(request: Request, exc: Exception):
 
 
 for module in (projects, databases, schemas, prompts, models, query, validation, history, datasets, training,
-               evaluation):
+               evaluation, voter_ai):
     app.include_router(module.router, prefix="/api")
 
 
