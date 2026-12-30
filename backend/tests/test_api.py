@@ -301,12 +301,25 @@ def test_voter_ai_static_schema_without_connection(client, model, llm):
     assert resp.status_code == 200
     data = resp.json()
     assert data["valid"] is True and data["status"] == "valid"
+    assert data["translated_text"] == ""  # English skips translation
+    assert len(llm.requests) == 1
     assert "dbo.tbl_voting_record" in data["sql"]
     sent_system = llm.requests[-1]["body"]["messages"][0]["content"]
     assert "TABLE dbo.tbl_voting_record" in sent_system
     assert "tbl_booths" not in sent_system
     assert "tbl_voter_survey" not in sent_system
     assert "app_id = 1" in sent_system and "part_no" in sent_system
+
+    # Gujlish triggers active-model translation before SQL generation.
+    llm.requests.clear()
+    llm.replies = [
+        "List the most frequently repeated mobile numbers with repeat count",
+        {"status": "ok", "sql": "SELECT contact_no, COUNT(*) AS repeat_count FROM dbo.tbl_voting_record WHERE app_id = 1 GROUP BY contact_no"},
+    ]
+    tr = client.post("/api/voter_ai", json={"text": "sauthi vadhare je mobile no repeat hoi e list apo"}).json()
+    assert tr["valid"] is True and tr["translated_text"].startswith("List the most frequently")
+    assert len(llm.requests) == 2
+    assert llm.requests[1]["body"]["messages"][-1]["content"] == tr["translated_text"]
 
     # Rejects SQL referencing tbl_voter_survey since only tbl_voting_record is configured.
     bad_sql = "SELECT * FROM dbo.tbl_voter_survey"
