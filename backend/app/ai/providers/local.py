@@ -112,7 +112,7 @@ class HuggingFaceProvider(Provider):
         shared = 0
         while shared < limit and int(prefix_ids[shared]) == int(full_ids[shared]):
             shared += 1
-        if shared < 200:
+        if shared < 64:
             return None
 
         with torch.inference_mode():
