@@ -296,29 +296,36 @@ def test_model_presets_endpoint(client, project):
 
 
 def test_voter_ai_static_schema_without_connection(client, model, llm):
-    llm.replies = [{"status": "ok", "sql": "SELECT id, eng_f_name, eng_surname FROM dbo.tbl_voting_record WHERE app_id = 1"}]
+    llm.replies = [{"status": "ok", "sql": "SELECT TOP 100 booth_no, voter_name_en FROM dbo.ai_voter WITH (NOLOCK) WHERE app_id = 1"}]
     resp = client.post("/api/voter_ai", json={"text": "give all voter name"})
     assert resp.status_code == 200
     data = resp.json()
     assert data["valid"] is True and data["status"] == "valid"
-    assert "dbo.tbl_voting_record" in data["sql"]
+    assert "dbo.ai_voter" in data["sql"]
     sent_system = llm.requests[-1]["body"]["messages"][0]["content"]
-    assert "TABLE dbo.tbl_voting_record" in sent_system
-    assert "TABLE dbo.tbl_voter_survey" in sent_system
-    assert "tbl_booths" not in sent_system
-    assert "app_id = 1" in sent_system and "part_no" in sent_system
-    assert "voter_status" in sent_system and "is_latest" in sent_system
+    assert "VIEW dbo.ai_voter" in sent_system
+    assert "VIEW dbo.ai_voter_survey" in sent_system
+    assert "VIEW dbo.ai_live_voting" in sent_system
+    assert "TABLE dbo.tbl_booth" in sent_system
+    assert "tbl_voting_record" not in sent_system
+    assert "app_id = 1" in sent_system and "booth_no" in sent_system
 
-    # Allows querying dbo.tbl_voter_survey since its schema is included.
-    survey_sql = "SELECT survey_id, voter_idcard FROM dbo.tbl_voter_survey"
-    llm.replies = [{"status": "ok", "sql": survey_sql}]
-    survey = client.post("/api/voter_ai", json={"text": "latest survey"}).json()
+    # Allows querying survey + live voting views together.
+    combo_sql = (
+        "SELECT TOP 100 s.booth_no, s.voter_sr_no, s.voter_name_en, s.voter_idcard "
+        "FROM dbo.ai_voter_survey s WITH (NOLOCK) "
+        "WHERE s.app_id = 1 AND s.voter_status = 'P' "
+        "AND NOT EXISTS (SELECT 1 FROM dbo.ai_live_voting lv WITH (NOLOCK) "
+        "WHERE lv.app_id = 1 AND lv.booth_no = s.booth_no AND lv.voter_sr_no = s.voter_sr_no)"
+    )
+    llm.replies = [{"status": "ok", "sql": combo_sql}]
+    survey = client.post("/api/voter_ai", json={"text": "positive voter jene vote nathi karyu"}).json()
     assert survey["valid"] is True and survey["status"] == "valid"
 
-    # Still rejects SQL referencing unknown tables.
-    bad_sql = "SELECT * FROM dbo.tbl_booths"
+    # Rejects SQL referencing old/unknown tables outside bjp_wing_rajkot schema.
+    bad_sql = "SELECT * FROM dbo.tbl_voting_record"
     llm.replies = [{"status": "ok", "sql": bad_sql}, {"status": "ok", "sql": bad_sql}]
-    bad = client.post("/api/voter_ai", json={"text": "all booths"}).json()
+    bad = client.post("/api/voter_ai", json={"text": "all voters"}).json()
     assert bad["valid"] is False and bad["status"] == "invalid"
 
 

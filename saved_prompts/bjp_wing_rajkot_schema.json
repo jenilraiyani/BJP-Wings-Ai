@@ -1,0 +1,1837 @@
+{
+  "database": "bjp_wing_rajkot",
+  "db_type": "mssql",
+  "default_schema": "dbo",
+  "tables": [
+    {
+      "key": "dbo.ai_voter",
+      "schema": "dbo",
+      "name": "ai_voter",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "ac_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_sr_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "house_no",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_house_no",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "localityid",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_localityid",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "f_name",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_f_name",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "m_name",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_m_name",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_gu",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_en",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "idcard_no",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "gender",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "age",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "age_int",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "contact_no",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "polling_location",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_polling_location",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "family_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "relation",
+          "type": "NVARCHAR(100)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "relation_to_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "sleep_send",
+          "type": "BIT",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_voter_survey",
+      "schema": "dbo",
+      "name": "ai_voter_survey",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_idcard",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "survey_date",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_available",
+          "type": "BIT",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "not_available_reason",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_status",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_status_label",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "visit_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "survey_by_designation",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "survey_contact_no",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "survey_note",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_sr_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_gu",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_en",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "age_int",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "gender",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "localityid",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_localityid",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_user_activity_log",
+      "schema": "dbo",
+      "name": "ai_user_activity_log",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_type",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "role_name",
+          "type": "NVARCHAR(100)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_idcard",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_sr_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "f_name",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_f_name",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "prachar_type",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "prachar_type_code",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "create_date",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "activity_date",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_user",
+      "schema": "dbo",
+      "name": "ai_user",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "mobile_no",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_type",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "role_name",
+          "type": "NVARCHAR(100)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_list",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "primary_booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "last_login",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "days_since_login",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "start_voter_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "end_voter_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_user_booth_flat",
+      "schema": "dbo",
+      "name": "ai_user_booth_flat",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "mobile_no",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_type",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "role_name",
+          "type": "NVARCHAR(100)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "last_login",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "days_since_login",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_booth_dashboard",
+      "schema": "dbo",
+      "name": "ai_booth_dashboard",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "total_voters",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "slip_sent_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "slip_not_sent_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "survey_done_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "survey_pending_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "positive_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "negative_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "doubtful_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "cant_say_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_vc_voter_range",
+      "schema": "dbo",
+      "name": "ai_vc_voter_range",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "vc_name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "idcard_no",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_sr_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "f_name",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_f_name",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "age",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "gender",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_live_voting",
+      "schema": "dbo",
+      "name": "ai_live_voting",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_sr_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voted_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "vote_date",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "created_by",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "idcard_no",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_gu",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_en",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "gender",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "age_int",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "contact_no",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "family_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_voter_scheme",
+      "schema": "dbo",
+      "name": "ai_voter_scheme",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_idcard",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "scheme_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "scheme_name",
+          "type": "NVARCHAR(300)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "scheme_short_name",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_sr_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_gu",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_en",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "gender",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "age_int",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "contact_no",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_contact_group",
+      "schema": "dbo",
+      "name": "ai_contact_group",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_type",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_idcard",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "phonebook_mobile",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "create_date",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_sr_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_gu",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_en",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "contact_no",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.ai_surname_group",
+      "schema": "dbo",
+      "name": "ai_surname_group",
+      "kind": "view",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "group_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "group_name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "seed_surname",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "surname_list",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "user_name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_idcard",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_sr_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_gu",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "voter_name_en",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.tbl_booth",
+      "schema": "dbo",
+      "name": "tbl_booth",
+      "kind": "table",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "booth_no",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "total_voter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.tbl_polling_location",
+      "schema": "dbo",
+      "name": "tbl_polling_location",
+      "kind": "table",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "polling_location",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_polling_location",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "total_voter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.tbl_address",
+      "schema": "dbo",
+      "name": "tbl_address",
+      "kind": "table",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "add_uni",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "add_eng",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "total_voter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.tbl_surname",
+      "schema": "dbo",
+      "name": "tbl_surname",
+      "kind": "table",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "eng_surname",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "total_voter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.tbl_gov_scheme",
+      "schema": "dbo",
+      "name": "tbl_gov_scheme",
+      "kind": "table",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "scheme_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "scheme_name",
+          "type": "NVARCHAR(300)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "scheme_short_name",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "status",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [
+        "scheme_id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.tbl_assembly_contact_list",
+      "schema": "dbo",
+      "name": "tbl_assembly_contact_list",
+      "kind": "table",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "father_name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "permanent_address",
+          "type": "NVARCHAR(1000)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "district",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "designation",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "idcard_no",
+          "type": "NVARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "status",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.tbl_prachar_master",
+      "schema": "dbo",
+      "name": "tbl_prachar_master",
+      "kind": "table",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "prachar_type",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "content",
+          "type": "NVARCHAR",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "status",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    {
+      "key": "dbo.tbl_app",
+      "schema": "dbo",
+      "name": "tbl_app",
+      "kind": "table",
+      "description": "",
+      "selected": true,
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "vidhansabha_no",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "vidhansabha_name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "candidate_name",
+          "type": "NVARCHAR(200)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "party_short_name",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        },
+        {
+          "name": "status",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "description": "",
+          "selected": true
+        }
+      ],
+      "primary_key": [
+        "app_id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    }
+  ]
+}
