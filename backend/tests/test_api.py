@@ -304,14 +304,20 @@ def test_voter_ai_static_schema_without_connection(client, model, llm):
     assert "dbo.tbl_voting_record" in data["sql"]
     sent_system = llm.requests[-1]["body"]["messages"][0]["content"]
     assert "TABLE dbo.tbl_voting_record" in sent_system
+    assert "TABLE dbo.tbl_voter_survey" in sent_system
     assert "tbl_booths" not in sent_system
-    assert "tbl_voter_survey" not in sent_system
     assert "app_id = 1" in sent_system and "part_no" in sent_system
 
-    # Rejects SQL referencing tbl_voter_survey since only tbl_voting_record is configured.
-    bad_sql = "SELECT * FROM dbo.tbl_voter_survey"
+    # Allows querying dbo.tbl_voter_survey since its schema is included.
+    survey_sql = "SELECT survey_id, voter_idcard FROM dbo.tbl_voter_survey"
+    llm.replies = [{"status": "ok", "sql": survey_sql}]
+    survey = client.post("/api/voter_ai", json={"text": "latest survey"}).json()
+    assert survey["valid"] is True and survey["status"] == "valid"
+
+    # Still rejects SQL referencing unknown tables.
+    bad_sql = "SELECT * FROM dbo.tbl_booths"
     llm.replies = [{"status": "ok", "sql": bad_sql}, {"status": "ok", "sql": bad_sql}]
-    bad = client.post("/api/voter_ai", json={"text": "latest survey"}).json()
+    bad = client.post("/api/voter_ai", json={"text": "all booths"}).json()
     assert bad["valid"] is False and bad["status"] == "invalid"
 
 
