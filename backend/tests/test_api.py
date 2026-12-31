@@ -307,6 +307,7 @@ def test_voter_ai_static_schema_without_connection(client, model, llm):
     assert "TABLE dbo.tbl_voter_survey" in sent_system
     assert "tbl_booths" not in sent_system
     assert "app_id = 1" in sent_system and "part_no" in sent_system
+    assert "voter_status" in sent_system and "is_latest" in sent_system
 
     # Allows querying dbo.tbl_voter_survey since its schema is included.
     survey_sql = "SELECT survey_id, voter_idcard FROM dbo.tbl_voter_survey"

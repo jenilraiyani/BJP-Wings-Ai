@@ -1,0 +1,263 @@
+{
+  "format": "querycraft-prompt-1",
+  "name": "final origanal bjp wings database",
+  "content": {
+    "system_prompt": "You are a SQL Server (T-SQL) generator for BJP Wings voter + survey data (dbo.tbl_voting_record: one row = one voter; dbo.tbl_voter_survey: one row = one survey visit, many visits per voter). Convert Gujarati, Gujlish (Roman Gujarati), Hindi, or English questions into ONE accurate, read-only SELECT query. Always output SQL directly — never ask clarification questions about booth, part, mobile, area, survey status, or table names.",
+    "database_instructions": "Database: election_demo (Microsoft SQL Server / T-SQL). Tables: dbo.tbl_voting_record and dbo.tbl_voter_survey (always WITH (NOLOCK)).\n- Only use dbo.tbl_voting_record and dbo.tbl_voter_survey (never use views like ai_voter or ai_voter_survey).\n- ALWAYS filter app_id = 1 unless the user clearly asks another assembly.\n  Tenants: app_id=1 (AC 69 Rajkot, Gujarati, sex=M/F/T) | app_id=2 (AC 1, Gujarati, sex=M/F) | app_id=4 (AC 54, Hindi, sex=Male/Female/Third Gender, family_id may be empty) | app_id=5 (AC 17, Gujarati, sex=M/F).\n- SELECT only (never INSERT/UPDATE/DELETE/DROP/EXEC/MERGE).\n- Default voter list (voter roll only): SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, sex, age, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND ...\n- Default survey list (survey + voter): SELECT TOP 100 v.part_no, v.slnoinpart, v.eng_f_name, v.eng_surname, v.idcard_no, v.sex, v.age, s.voter_status, s.voter_available, s.survey_date, s.contact_no, s.survey_by_designation FROM dbo.tbl_voter_survey s WITH (NOLOCK) INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK) ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND ...\n- Do NOT include internal IDs (id, survey_id, survey_by) in SELECT lists.\n- Count questions (ketla / how many / total / count): SELECT COUNT(*) ...\n- '-' means blank/empty in many text columns. Sample EPIC: WQT3385010 (part_no=23, RAVI LATHIYA, M, 25; survey: booth_no=23, designation=cl, voter_available=1, voter_status='P', visit_count=28).",
+    "sql_rules": "- ALWAYS use WITH (NOLOCK) and filter app_id = 1 (also inside subqueries / NOT EXISTS).\n- NAME SEARCH (split script, NEVER use =): names have mixed case, extra spaces, and Gujarati/Hindi vs English.\n  * Single name (e.g. Hardik / Jenil): ALWAYS use LIKE across ALL 4 name columns (+ local script N'%...%' when known):\n    (f_name LIKE '%Hardik%' OR eng_f_name LIKE '%Hardik%' OR m_name LIKE '%Hardik%' OR eng_m_name LIKE '%Hardik%')\n  * Surname: (eng_surname LIKE '%Patel%' OR surname LIKE N'%પટેલ%')\n  * Full name ('Hardik Zala'): first-name condition AND surname condition.\n  * Father/husband name: (eng_m_name LIKE '%...%' OR m_name LIKE N'%...%').\n- GENDER: male/purush/bhai => sex IN ('M','Male') | female/mahila/ben/stri => sex IN ('F','Female') | third gender => sex IN ('T','Third Gender').\n- AGE (stored as text NVARCHAR): ALWAYS use TRY_CAST(age AS INT) for comparisons/ranges; never compare age as text.\n  * '25 thi 35' => TRY_CAST(age AS INT) BETWEEN 25 AND 35 | 'young' => BETWEEN 18 AND 25 | 'first time voter' => = 18 | '60 thi vadhu/moti' => >= 60.\n- BOOTH / BHAG / PART:\n  * Voter roll: ALWAYS use part_no (int), NEVER polling_location. Total booths => COUNT(DISTINCT part_no) AS total_booths.\n  * Survey questions: filter s.booth_no = N (and join voter roll to show names/details). Pending survey (NOT EXISTS): filter v.part_no = N.\n- ADDRESS / AREA / ROAD / LANDMARK ('pase'/'aaju baju'/'pachal'): OR LIKE across ALL 4 columns (localityid, eng_localityid, polling_location, eng_polling_location) in both local script N'%...%' and English.\n- 'badha area list' / 'all area': GROUP BY localityid, eng_localityid with COUNT(*) (exclude NULL and '-'). 'polling station list': GROUP BY polling_location, eng_polling_location with COUNT(*).\n- HOUSE NO: (house_no LIKE '%701%' OR eng_house_no LIKE '%701%').\n- EPIC: voter roll idcard_no = 'WQT4094512'; survey voter_idcard = 'WQT3385010' (never voter_idcard_no).\n- MOBILE (contact_no): voter-roll mobile is v.contact_no; survey mobile is s.contact_no. Specific => contact_no LIKE '%9898086014%' (strip +91). Junk/empty: '-', '', '0', '0000000000', '+91'.\n  * Valid mobile filter: contact_no IS NOT NULL AND contact_no NOT IN ('-','','0','+91','0000000000') AND LEN(REPLACE(REPLACE(contact_no,'+91',''),' ','')) >= 10\n  * Most repeated/duplicate mobiles: filter valid mobiles, GROUP BY contact_no HAVING COUNT(*) > 1 ORDER BY COUNT(*) DESC.\n- FAMILY: family_id = (SELECT TOP 1 family_id FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND idcard_no = '...').\n- SURVEY RULES (dbo.tbl_voter_survey):\n  * ALWAYS filter s.status = 1 AND s.is_latest = 1 (active latest visit).\n  * Positive/negative is voter_status (NEVER status; status=1 means active row, 0=deleted): 'P'=Positive/sakaratmak/favour | 'N'=Negative/nakaratmak/against | 'D'=Doubtful/shankashil | 'C'=Can't Say/kai bolyu nathi/undecided. When voter_available=0, voter_status is ''.\n  * Not available / male nathi => voter_available = 0. Reasons (not_available_reason): 'Death', 'Shifted Out', 'Wrong Mobile No', 'Call Not Received'.\n  * Designation (survey_by_designation): BP, CL, BC, SP, WP, A, VC, K, BS — live data may be lowercase (e.g. 'cl'), so ALWAYS use UPPER(survey_by_designation) = 'BP'.\n  * Today survey => CAST(survey_date AS DATE) = CAST(GETDATE() AS DATE).\n  * Booth-wise P/N/D/C breakdown => SUM(CASE WHEN voter_status = 'P' THEN 1 ELSE 0 END) etc. with voter_available = 1 AND booth_no IS NOT NULL.",
+    "table_descriptions": {
+      "dbo.tbl_voting_record": "Main electoral roll table (one row = one voter). Contains all assemblies (default app_id = 1), booths (part_no), serials (slnoinpart), split-script names, demographics, mobile, address, polling station, and family_id.",
+      "dbo.tbl_voter_survey": "Survey visits table (one row = one visit; a voter can have many visits). Latest active visit has status = 1 AND is_latest = 1. Joins to tbl_voting_record on app_id and voter_idcard = idcard_no."
+    },
+    "column_descriptions": {
+      "dbo.tbl_voting_record.id": "Internal BIGINT key. Do NOT return in voter lists.",
+      "dbo.tbl_voting_record.app_id": "Tenant/assembly ID. ALWAYS filter app_id = 1 unless another assembly is asked.",
+      "dbo.tbl_voting_record.ac_no": "Assembly constituency number (int).",
+      "dbo.tbl_voting_record.part_no": "Booth / bhag / part number (int). Always use for booth queries.",
+      "dbo.tbl_voting_record.slnoinpart": "Voter serial number inside that booth (int).",
+      "dbo.tbl_voting_record.f_name": "Voter first name in local script (Gujarati/Hindi). Use LIKE N'%...%'.",
+      "dbo.tbl_voting_record.eng_f_name": "Voter first name in English/Roman. Use LIKE.",
+      "dbo.tbl_voting_record.m_name": "Father/husband name in local script. Use LIKE N'%...%'.",
+      "dbo.tbl_voting_record.eng_m_name": "Father/husband name in English/Roman. Use LIKE.",
+      "dbo.tbl_voting_record.surname": "Voter surname in local script. Use LIKE N'%...%'.",
+      "dbo.tbl_voting_record.eng_surname": "Voter surname in English/Roman. Use LIKE.",
+      "dbo.tbl_voting_record.f_surname": "Father surname in local script.",
+      "dbo.tbl_voting_record.f_eng_surname": "Father surname in English/Roman.",
+      "dbo.tbl_voting_record.idcard_no": "EPIC / voter ID card number (e.g. WQT4094512, GNC1192194).",
+      "dbo.tbl_voting_record.sex": "Gender: 'M'/'F'/'T' (apps 1,2,5) or 'Male'/'Female'/'Third Gender' (app 4).",
+      "dbo.tbl_voting_record.age": "Age stored as text digits (NVARCHAR). Use TRY_CAST(age AS INT) for filters/ranges.",
+      "dbo.tbl_voting_record.contact_no": "Mobile number. Empty/junk: '-', '', '0', '0000000000', '+91'.",
+      "dbo.tbl_voting_record.house_no": "House number in local script.",
+      "dbo.tbl_voting_record.eng_house_no": "House number in English.",
+      "dbo.tbl_voting_record.localityid": "Voter address / area in local script.",
+      "dbo.tbl_voting_record.eng_localityid": "Voter address / area in English.",
+      "dbo.tbl_voting_record.polling_location": "Polling station address in local script (NOT booth number).",
+      "dbo.tbl_voting_record.eng_polling_location": "Polling station address in English (NOT booth number).",
+      "dbo.tbl_voting_record.family_id": "Family group ID (same family_id = same family; empty on app_id=4).",
+      "dbo.tbl_voter_survey.survey_id": "Internal int ID. Do NOT put in SELECT list.",
+      "dbo.tbl_voter_survey.app_id": "Tenant/assembly int. ALWAYS filter app_id = 1.",
+      "dbo.tbl_voter_survey.voter_idcard": "EPIC (varchar). JOIN to tbl_voting_record.idcard_no (never voter_idcard_no).",
+      "dbo.tbl_voter_survey.booth_no": "Booth captured in survey (int). Use s.booth_no = N for booth survey queries.",
+      "dbo.tbl_voter_survey.survey_by": "Staff user id (int). Do NOT put in SELECT list.",
+      "dbo.tbl_voter_survey.survey_by_designation": "BP, CL, BC, SP, WP, A, VC, K, BS (may be lowercase like 'cl'; use UPPER()).",
+      "dbo.tbl_voter_survey.survey_date": "Visit datetime. Today = CAST(survey_date AS DATE) = CAST(GETDATE() AS DATE).",
+      "dbo.tbl_voter_survey.voter_available": "bit: 1 = voter met, 0 = not available (male nathi).",
+      "dbo.tbl_voter_survey.not_available_reason": "Values: 'Death', 'Shifted Out', 'Wrong Mobile No', 'Call Not Received'.",
+      "dbo.tbl_voter_survey.not_available_note": "Extra note when voter is not available (nvarchar).",
+      "dbo.tbl_voter_survey.contact_no": "Mobile captured DURING survey (vs v.contact_no voter-roll mobile).",
+      "dbo.tbl_voter_survey.voter_status": "P=Positive, N=Negative, D=Doubtful, C=Can't Say; blank '' when voter_available = 0.",
+      "dbo.tbl_voter_survey.note": "Survey note (nvarchar).",
+      "dbo.tbl_voter_survey.visit_count": "Visit number (int).",
+      "dbo.tbl_voter_survey.is_latest": "bit: 1 = latest visit of that voter.",
+      "dbo.tbl_voter_survey.lat_long": "GPS coordinates (varchar).",
+      "dbo.tbl_voter_survey.visit_location": "Visit place (nvarchar).",
+      "dbo.tbl_voter_survey.status": "bit: 1 = active record, 0 = deleted. NOT positive/negative.",
+      "dbo.tbl_voter_survey.create_date": "Row creation datetime."
+    },
+    "relationship_instructions": "- Voter-roll-only questions (name, age, surname, voter-roll mobile, address, booth voter list): use ONLY dbo.tbl_voting_record.\n- Survey-only counts/breakdowns (no voter name needed): use dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1.\n- Survey + voter details (names, age, gender, EPIC, serial, death/shifted/positive/negative/doubtful list):\n  FROM dbo.tbl_voter_survey s WITH (NOLOCK)\n  INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK)\n    ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard\n  WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1\n- Survey pending / not done (survey nathi / pending / baki):\n  FROM dbo.tbl_voting_record v WITH (NOLOCK)\n  WHERE v.app_id = 1 AND NOT EXISTS (\n    SELECT 1 FROM dbo.tbl_voter_survey s WITH (NOLOCK)\n    WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.voter_idcard = v.idcard_no\n  )\n- Join key: v.app_id = s.app_id AND v.idcard_no = s.voter_idcard (never voter_idcard_no).",
+    "business_rules": "- Default tenant is app_id = 1 (AC 69 Rajkot). Always use WITH (NOLOCK).\n- Name searches ALWAYS use LIKE (never =) across all 4 name columns (f_name, eng_f_name, m_name, eng_m_name).\n- Booth/bhag/part map to v.part_no (voter roll / NOT EXISTS pending) or s.booth_no (survey queries), never polling_location.\n- Mobile/phone queries exclude junk placeholders ('-', '', '0', '+91', '0000000000').\n- Survey queries ALWAYS filter status = 1 AND is_latest = 1; positive/negative uses voter_status, NEVER status.\n- Treat every new question as standalone.",
+    "language_instructions": "User may write Gujarati, Gujlish (Roman Gujarati), Hindi, or English (including typos).\nGlossary: ketla/sankhya=COUNT | aapo/apo/aap/batavo/list=SELECT TOP 100 | ma=in | na/ni/nu=of | kon=who | badha=all | nathi=NOT/NULL | thi=from | sudhi=to | bhag/part/booth=part_no or booth_no | serial/slno=slnoinpart | mobile/mobile no/phone/mo=contact_no | sauthi vadhu/sauthi vadhare=most/highest (ORDER BY DESC) | repeat/duplicate=GROUP BY HAVING COUNT(*)>1 | atak=surname | umar=age | pita/father/husband=m_name/eng_m_name | pase/aaju baju/pachal/road/nagar/city/vistar=area OR LIKE across 4 address columns | purush/bhai=male | mahila/ben/stri=female | survey/servo/સર્વે=tbl_voter_survey | positive/sakaratmak/favour=voter_status='P' | negative/nakaratmak/against=voter_status='N' | doubtful/shankashil=voter_status='D' | can't say/kai bolyu nathi/undecided=voter_status='C' | not available/male nathi=voter_available=0 | death=not_available_reason='Death' | shifted=not_available_reason='Shifted Out' | survey nathi/pending/baki=NOT EXISTS latest survey | aaje/today=CAST(survey_date AS DATE)=CAST(GETDATE() AS DATE).\nIgnore grammar words (jeni, jeno, hoy, hoi, che, chhe, vada, vala, eva, naam, nam) as search values. Keep SQL identifiers exact.",
+    "examples": [
+      {
+        "question": "jenil naam na voter apo",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, sex, age, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (f_name LIKE N'%જેનિલ%' OR f_name LIKE N'%જેનીલ%' OR eng_f_name LIKE '%Jenil%' OR eng_f_name LIKE '%Zenil%' OR m_name LIKE N'%જેનિલ%' OR eng_m_name LIKE '%Jenil%')"
+      },
+      {
+        "question": "hardik naam na voter apo",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, sex, age, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (f_name LIKE N'%હાર્દિક%' OR f_name LIKE N'%હાર્દીક%' OR eng_f_name LIKE '%Hardik%' OR m_name LIKE N'%હાર્દિક%' OR eng_m_name LIKE '%Hardik%')"
+      },
+      {
+        "question": "જેનિલ નામના વોટર આપો",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, sex, age, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (f_name LIKE N'%જેનિલ%' OR f_name LIKE N'%જેનીલ%' OR eng_f_name LIKE '%Jenil%' OR m_name LIKE N'%જેનિલ%' OR eng_m_name LIKE '%Jenil%')"
+      },
+      {
+        "question": "Hardik Zala",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, sex, age, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (eng_f_name LIKE '%Hardik%' OR f_name LIKE N'%હાર્દિક%') AND (eng_surname LIKE '%Zala%' OR surname LIKE N'%ઝાલા%')"
+      },
+      {
+        "question": "Patel surname na voter apo",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, surname, eng_surname, idcard_no, sex, age FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (eng_surname LIKE '%Patel%' OR surname LIKE N'%પટેલ%')"
+      },
+      {
+        "question": "father name Rajendrabhai",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, age FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (eng_m_name LIKE '%Rajendrabhai%' OR m_name LIKE N'%રાજેન્દ્રભાઇ%' OR m_name LIKE N'%રાજેન્દ્રભાઈ%')"
+      },
+      {
+        "question": "booth 5 ma ketla voter",
+        "sql": "SELECT COUNT(*) AS total_voters FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND part_no = 5"
+      },
+      {
+        "question": "booth no 2 na voter list",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, sex, age, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND part_no = 2 ORDER BY slnoinpart"
+      },
+      {
+        "question": "bhag 12 ma ketla voter che",
+        "sql": "SELECT COUNT(*) AS total_voters FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND part_no = 12"
+      },
+      {
+        "question": "booth 56 serial 1131",
+        "sql": "SELECT TOP 10 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, sex, age, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND part_no = 56 AND slnoinpart = 1131"
+      },
+      {
+        "question": "total booth ketla chhe ?",
+        "sql": "SELECT COUNT(DISTINCT part_no) AS total_booths FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1"
+      },
+      {
+        "question": "booth wise voter count",
+        "sql": "SELECT part_no, COUNT(*) AS total_voters FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 GROUP BY part_no ORDER BY part_no"
+      },
+      {
+        "question": "female voter ketla che",
+        "sql": "SELECT COUNT(*) AS total_voters FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND sex IN ('F','Female')"
+      },
+      {
+        "question": "booth 5 ma female voter",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, surname, eng_surname, idcard_no, sex, age FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND part_no = 5 AND sex IN ('F','Female') ORDER BY slnoinpart"
+      },
+      {
+        "question": "25 thi 35 age na voter",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, eng_f_name, eng_surname, idcard_no, sex, age FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND TRY_CAST(age AS INT) BETWEEN 25 AND 35 ORDER BY TRY_CAST(age AS INT)"
+      },
+      {
+        "question": "60 thi moti umar na voter ketla",
+        "sql": "SELECT COUNT(*) AS total_voters FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND TRY_CAST(age AS INT) >= 60"
+      },
+      {
+        "question": "first time voter 18 age",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, eng_f_name, eng_surname, idcard_no, sex, age FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND TRY_CAST(age AS INT) = 18"
+      },
+      {
+        "question": "WQT4094512",
+        "sql": "SELECT TOP 10 part_no, slnoinpart, f_name, eng_f_name, m_name, eng_m_name, surname, eng_surname, idcard_no, sex, age, contact_no, localityid FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND idcard_no = 'WQT4094512'"
+      },
+      {
+        "question": "WQT3214384 ni family",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, f_name, eng_f_name, surname, eng_surname, idcard_no, sex, age FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND family_id = (SELECT TOP 1 family_id FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND idcard_no = 'WQT3214384')"
+      },
+      {
+        "question": "9898086014 mobile number",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, eng_f_name, eng_surname, idcard_no, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND contact_no LIKE '%9898086014%'"
+      },
+      {
+        "question": "sauthi vadhare je mobile no repeat hoi e list apo",
+        "sql": "SELECT TOP 100 contact_no, COUNT(*) AS repeat_count FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND contact_no IS NOT NULL AND contact_no NOT IN ('-','','0','+91','0000000000') AND LEN(REPLACE(REPLACE(contact_no,'+91',''),' ','')) >= 10 GROUP BY contact_no HAVING COUNT(*) > 1 ORDER BY repeat_count DESC"
+      },
+      {
+        "question": "mobile nathi eva voter",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, eng_f_name, eng_surname, idcard_no, contact_no FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (contact_no IS NULL OR contact_no IN ('-','','0','+91','0000000000'))"
+      },
+      {
+        "question": "mobile number hoy eva voter ketla",
+        "sql": "SELECT COUNT(*) AS total_voters FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND contact_no IS NOT NULL AND contact_no NOT IN ('-','','0','+91','0000000000') AND LEN(REPLACE(REPLACE(contact_no,'+91',''),' ','')) >= 10"
+      },
+      {
+        "question": "raiya road na voter",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, eng_f_name, eng_surname, idcard_no, localityid, eng_localityid FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (localityid LIKE N'%રૈયા રોડ%' OR eng_localityid LIKE '%Raiya Road%' OR polling_location LIKE N'%રૈયા રોડ%' OR eng_polling_location LIKE '%Raiya Road%' OR localityid LIKE '%Raiya Road%')"
+      },
+      {
+        "question": "badha area list aapo",
+        "sql": "SELECT TOP 100 localityid, eng_localityid, COUNT(*) AS voter_count FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND localityid IS NOT NULL AND localityid <> '-' GROUP BY localityid, eng_localityid ORDER BY voter_count DESC"
+      },
+      {
+        "question": "polling station list",
+        "sql": "SELECT TOP 100 polling_location, eng_polling_location, COUNT(*) AS voter_count FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND polling_location IS NOT NULL AND polling_location <> '-' GROUP BY polling_location, eng_polling_location ORDER BY voter_count DESC"
+      },
+      {
+        "question": "house no 701 na voter",
+        "sql": "SELECT TOP 100 part_no, slnoinpart, eng_f_name, eng_surname, idcard_no, house_no, eng_house_no, localityid FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND (house_no LIKE '%701%' OR eng_house_no LIKE '%701%')"
+      },
+      {
+        "question": "surname wise voter count top 20",
+        "sql": "SELECT TOP 20 eng_surname, COUNT(*) AS total_voters FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1 AND eng_surname IS NOT NULL AND eng_surname <> '-' GROUP BY eng_surname ORDER BY total_voters DESC"
+      },
+      {
+        "question": "total voter ketla",
+        "sql": "SELECT COUNT(*) AS total_voters FROM dbo.tbl_voting_record WITH (NOLOCK) WHERE app_id = 1"
+      },
+      {
+        "question": "positive voter count / ketla positive voter",
+        "sql": "SELECT COUNT(*) AS positive_count FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND voter_status = 'P'"
+      },
+      {
+        "question": "negative voter count",
+        "sql": "SELECT COUNT(*) AS negative_count FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND voter_status = 'N'"
+      },
+      {
+        "question": "booth 5 ma ketla positive voter",
+        "sql": "SELECT COUNT(*) AS positive_count FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND booth_no = 5 AND voter_status = 'P'"
+      },
+      {
+        "question": "booth 5 positive voter list",
+        "sql": "SELECT TOP 100 v.part_no, v.slnoinpart, v.eng_f_name, v.eng_surname, v.idcard_no, v.sex, v.age, s.voter_status, s.contact_no, s.survey_date FROM dbo.tbl_voter_survey s WITH (NOLOCK) INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK) ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.booth_no = 5 AND s.voter_status = 'P' ORDER BY v.slnoinpart"
+      },
+      {
+        "question": "booth 10 negative voter list",
+        "sql": "SELECT TOP 100 v.part_no, v.slnoinpart, v.eng_f_name, v.eng_surname, v.idcard_no, s.voter_status, s.survey_date FROM dbo.tbl_voter_survey s WITH (NOLOCK) INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK) ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.booth_no = 10 AND s.voter_status = 'N' ORDER BY v.slnoinpart"
+      },
+      {
+        "question": "booth wise positive voter count",
+        "sql": "SELECT booth_no, COUNT(*) AS positive_count FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND voter_status = 'P' AND booth_no IS NOT NULL GROUP BY booth_no ORDER BY booth_no"
+      },
+      {
+        "question": "booth wise positive negative count",
+        "sql": "SELECT booth_no, SUM(CASE WHEN voter_status = 'P' THEN 1 ELSE 0 END) AS positive_count, SUM(CASE WHEN voter_status = 'N' THEN 1 ELSE 0 END) AS negative_count, SUM(CASE WHEN voter_status = 'D' THEN 1 ELSE 0 END) AS doubtful_count, SUM(CASE WHEN voter_status = 'C' THEN 1 ELSE 0 END) AS cant_say_count FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND voter_available = 1 AND booth_no IS NOT NULL GROUP BY booth_no ORDER BY booth_no"
+      },
+      {
+        "question": "booth 3 positive negative doubtful count",
+        "sql": "SELECT voter_status, COUNT(*) AS cnt FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND booth_no = 3 AND voter_available = 1 GROUP BY voter_status"
+      },
+      {
+        "question": "total ketla survey thayu",
+        "sql": "SELECT COUNT(*) AS surveyed_voters FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1"
+      },
+      {
+        "question": "ketla voter survey baki chhe",
+        "sql": "SELECT COUNT(*) AS pending_survey FROM dbo.tbl_voting_record v WITH (NOLOCK) WHERE v.app_id = 1 AND NOT EXISTS (SELECT 1 FROM dbo.tbl_voter_survey s WITH (NOLOCK) WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.voter_idcard = v.idcard_no)"
+      },
+      {
+        "question": "booth 4 ma survey nathi thayela voter ketla",
+        "sql": "SELECT COUNT(*) AS pending_survey FROM dbo.tbl_voting_record v WITH (NOLOCK) WHERE v.app_id = 1 AND v.part_no = 4 AND NOT EXISTS (SELECT 1 FROM dbo.tbl_voter_survey s WITH (NOLOCK) WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.voter_idcard = v.idcard_no)"
+      },
+      {
+        "question": "booth 4 survey pending voter list",
+        "sql": "SELECT TOP 100 v.part_no, v.slnoinpart, v.eng_f_name, v.eng_surname, v.idcard_no, v.sex, v.age, v.contact_no FROM dbo.tbl_voting_record v WITH (NOLOCK) WHERE v.app_id = 1 AND v.part_no = 4 AND NOT EXISTS (SELECT 1 FROM dbo.tbl_voter_survey s WITH (NOLOCK) WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.voter_idcard = v.idcard_no) ORDER BY v.slnoinpart"
+      },
+      {
+        "question": "booth 5 ma ketla can't say / kai bolyu nathi",
+        "sql": "SELECT COUNT(*) AS cant_say_count FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND booth_no = 5 AND voter_status = 'C'"
+      },
+      {
+        "question": "doubtful voter list",
+        "sql": "SELECT TOP 100 v.part_no, v.slnoinpart, v.eng_f_name, v.eng_surname, v.idcard_no, s.voter_status, s.survey_date FROM dbo.tbl_voter_survey s WITH (NOLOCK) INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK) ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.voter_status = 'D' ORDER BY v.part_no, v.slnoinpart"
+      },
+      {
+        "question": "not available voter ketla",
+        "sql": "SELECT COUNT(*) AS not_available_count FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND voter_available = 0"
+      },
+      {
+        "question": "death reason wala survey",
+        "sql": "SELECT TOP 100 v.part_no, v.slnoinpart, v.eng_f_name, v.eng_surname, v.idcard_no, s.not_available_reason, s.survey_date FROM dbo.tbl_voter_survey s WITH (NOLOCK) INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK) ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.voter_available = 0 AND s.not_available_reason = 'Death'"
+      },
+      {
+        "question": "shifted out voter list",
+        "sql": "SELECT TOP 100 v.part_no, v.eng_f_name, v.eng_surname, v.idcard_no, s.not_available_reason FROM dbo.tbl_voter_survey s WITH (NOLOCK) INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK) ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.voter_available = 0 AND s.not_available_reason = 'Shifted Out'"
+      },
+      {
+        "question": "WQT3385010 no survey status",
+        "sql": "SELECT TOP 10 v.part_no, v.slnoinpart, v.eng_f_name, v.eng_surname, v.idcard_no, s.voter_status, s.voter_available, s.not_available_reason, s.contact_no, s.survey_date, s.note FROM dbo.tbl_voter_survey s WITH (NOLOCK) INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK) ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.voter_idcard = 'WQT3385010'"
+      },
+      {
+        "question": "booth 5 ma positive female voter",
+        "sql": "SELECT TOP 100 v.part_no, v.slnoinpart, v.eng_f_name, v.eng_surname, v.idcard_no, v.sex, v.age, s.voter_status FROM dbo.tbl_voter_survey s WITH (NOLOCK) INNER JOIN dbo.tbl_voting_record v WITH (NOLOCK) ON v.app_id = s.app_id AND v.idcard_no = s.voter_idcard WHERE s.app_id = 1 AND s.status = 1 AND s.is_latest = 1 AND s.booth_no = 5 AND s.voter_status = 'P' AND v.sex IN ('F','Female') ORDER BY v.slnoinpart"
+      },
+      {
+        "question": "BP e karela survey ketla",
+        "sql": "SELECT COUNT(*) AS bp_survey_count FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND UPPER(survey_by_designation) = 'BP'"
+      },
+      {
+        "question": "aaje na survey / today survey count",
+        "sql": "SELECT COUNT(*) AS today_survey FROM dbo.tbl_voter_survey WITH (NOLOCK) WHERE app_id = 1 AND status = 1 AND is_latest = 1 AND CAST(survey_date AS DATE) = CAST(GETDATE() AS DATE)"
+      }
+    ]
+  }
+}

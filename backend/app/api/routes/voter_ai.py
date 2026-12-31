@@ -1,4 +1,4 @@
-"""Standalone text-to-SQL endpoint using a static dbo.tbl_voting_record schema and prompt v13."""
+"""Standalone text-to-SQL endpoint using static dbo.tbl_voting_record + dbo.tbl_voter_survey schema and prompt v14."""
 
 import json
 from functools import lru_cache
@@ -17,7 +17,7 @@ from app.services import nl2sql_service
 
 router = APIRouter(tags=["Voter AI"])
 
-PROMPT_FILE = BACKEND_DIR.parent / "saved_prompts" / "final_origanal_bjp_wings_database_v13.json"
+PROMPT_FILE = BACKEND_DIR.parent / "saved_prompts" / "final_origanal_bjp_wings_database_v14.json"
 
 
 def _col(name: str, col_type: str, nullable: bool = True, primary_key: bool = False) -> dict:
@@ -113,7 +113,7 @@ VOTING_RECORD_SCHEMA: dict = {
 
 @lru_cache
 def _load_prompt() -> dict:
-    """Load prompt v13 from saved_prompts directly (already scoped to dbo.tbl_voting_record)."""
+    """Load prompt v14 from saved_prompts directly (scoped to dbo.tbl_voting_record and dbo.tbl_voter_survey)."""
     raw = json.loads(PROMPT_FILE.read_text(encoding="utf-8"))
     return dict(raw["content"])
 
@@ -125,7 +125,7 @@ class VoterAiIn(Body):
 
 @router.post("/voter_ai")
 def voter_ai(body: VoterAiIn, db: Db):
-    """Generate and validate T-SQL for dbo.tbl_voting_record without needing a database connection."""
+    """Generate and validate T-SQL for dbo.tbl_voting_record and dbo.tbl_voter_survey without a database connection."""
     if body.model_id is not None:
         model = db.get(ModelConfig, body.model_id)
         if model is None:
